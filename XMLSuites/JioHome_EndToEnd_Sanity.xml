@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="DefaultSuite" parallel="false" verbose="1">
+     <listeners>
+        <listener class-name="com.jio.home.ExtentReports.ExtentReportListener"/>
+    </listeners>
+
+    <test name="BaseClass_Execution">
+        <classes >
+            <class name="com.jio.home.Setup.BaseClass"/>
+            <class name="com.jio.home.TestCases.MyNetwork"/>
+        </classes>
+    </test> <!-- Test -->
+
+    <test name="BaseClass_Execution2">
+        <classes >
+            <class name="com.jio.home.TestCases.MyNetwork"/>
+        </classes>
+    </test> <!-- Test -->
+
+</suite>
