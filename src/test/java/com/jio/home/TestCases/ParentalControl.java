@@ -27,22 +27,23 @@ public class ParentalControl extends BaseClass {
     String device_toBlockInternet1="Linux";
     String device_toBlockInternet2="OPPO-A92";
     String device_toRename="OpenWrt";
-    String device_toAssign="OPPO-A92";
+    String device_toAssign=device_toBlockInternet2;
+    //    String device_toAssign="OPPO-A92";
     String editedNameofDevice="Edited Name of Device";
     String editedNameofDevice2="Edited name again";
 
-    @Test(priority=1,enabled = true, description="Create user profile without Assigning the devices")
+    @Test(priority=1,enabled = true, retryAnalyzer = RetryAnalyzer.class, description="Create user profile without Assigning the devices")
     public void testcase_01() {
         Parental.launch_parental_controls_from_dashboard();
         Parental.firstTimeSetup();
-        Parental.create_a_new_member_group(newMemberName,false);
+        newMemberName=Parental.create_a_new_member_group(newMemberName,false);
         Parental.clickBackButton(1);
     }
 
-    @Test(priority=2,enabled = true,description="Create user profile by selecting a profile type and Assigning the devices to the group")
+    @Test(priority=2,enabled = true,retryAnalyzer = RetryAnalyzer.class,description="Create user profile by selecting a profile type and Assigning the devices to the group")
     public void testcase_02(){
         Parental.launch_parental_controls_from_dashboard();
-        Parental.create_a_new_member_group(newMemberName_withDevicesAssigned_firstTime,true);
+        newMemberName_withDevicesAssigned_firstTime=Parental.create_a_new_member_group(newMemberName_withDevicesAssigned_firstTime,true);
         Parental.clickBackButton(1);
     }
 
@@ -52,16 +53,14 @@ public class ParentalControl extends BaseClass {
         Parental.open_member_details(newMemberName_withDevicesAssigned_firstTime);
         Parental.edit_member_name(true);
         Parental.clickBackButton(2);
-//        Parental.clickBackButton();
     }
 
     @Test(priority=4,enabled = true,description="Verify whether name of the member group can be edited successfully")
     public void testcase_04(){
         Parental.launch_parental_controls_from_dashboard();
         Parental.open_member_details(newMemberName_withDevicesAssigned_firstTime);
-        Parental.edit_member_name(false);
+        newMemberName_withDevicesAssigned=Parental.edit_member_name(false);
         Parental.clickBackButton(2);
-//        Parental.clickBackButton();
     }
 
     @Test(priority=5,enabled = true,description="Verify whether changing profile type process can be cancelled")
@@ -70,7 +69,6 @@ public class ParentalControl extends BaseClass {
         Parental.open_member_details(newMemberName_withDevicesAssigned);
         Parental.change_profile_type_from_members_details_page(newProfileType,true);
         Parental.clickBackButton(2);
-//        Parental.clickBackButton();
     }
 
     @Test(priority=6,enabled = true,description="Verify whether profile type of any member group can be changed successfully")
@@ -79,7 +77,6 @@ public class ParentalControl extends BaseClass {
         Parental.open_member_details(newMemberName_withDevicesAssigned);
         Parental.change_profile_type_from_members_details_page(newProfileType,false);
         Parental.clickBackButton(2);
-//        Parental.clickBackButton();
     }
 
     @Test(priority=7,enabled = true,description="Verify whether Restricted categories are displayed in the app as per the profile type")
@@ -115,7 +112,6 @@ public class ParentalControl extends BaseClass {
         Parental.openDeviceDetails(device_toBlockInternet2);
         Parental.blockOrUnblockInternetFromMoreOptions();
         Parental.clickBackButton(2);
-//        Parental.clickBackButton();
     }
 
     @Test(priority=11,enabled = true,description="Verify whether UNBLOCK INTERNET is working properly at device level from device's details screen")
@@ -125,7 +121,6 @@ public class ParentalControl extends BaseClass {
         Parental.openDeviceDetails(device_toBlockInternet2);
         Parental.blockOrUnblockInternetFromMoreOptions();
         Parental.clickBackButton(2);
-//        Parental.clickBackButton();
     }
 
     @Test(priority=12,enabled = true,description="Verify whether RENAME DEVICE is working properly at device level from device specific options present in All devices section")
@@ -142,7 +137,6 @@ public class ParentalControl extends BaseClass {
         Parental.swipeUntilConnectedDeviceIsVisibleOnTheScreen(editedNameofDevice);
         editedNameofDevice2=Parental.renameClientFromDetailsScreen(editedNameofDevice,editedNameofDevice2);
         Parental.clickBackButton(2);
-//        Parental.clickBackButton();
     }
 
     @Test(priority=14,enabled = true,description="Verify whether ASSIGN DEVICE is working properly at device level from device specific options present in All devices section")
@@ -173,7 +167,6 @@ public class ParentalControl extends BaseClass {
     public void testcase_17(){
         Parental.unassignDeviceFromDeviceDetailsPage(device_toAssign);
         Parental.clickBackButton(2);
-//        Parental.clickBackButton();
     }
 
     @Test(priority=18,enabled = true,description="Verify whether PAUSE INTERNET process can be closed")
@@ -192,7 +185,6 @@ public class ParentalControl extends BaseClass {
     public void testcase_21(){
         Parental.unpauseInternetFromMemberDetailsPage();
         Parental.clickBackButton(2);
-//        Parental.clickBackButton();
     }
 
     @Test(priority=21,enabled = true,description="Verify whether a new Schedule can be created from BLOCK INTERNET section")

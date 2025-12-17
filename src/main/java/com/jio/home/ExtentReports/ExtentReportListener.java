@@ -107,7 +107,7 @@ public class ExtentReportListener extends ConfigureExtentReport implements ITest
 
         if(!currentModuleName.contains("BaseClass")){
             if(!modules_Names_Set.contains(currentModuleName)){
-            module=extent.createTest( currentModuleName +" Module Test Cases");
+            module=extent.createTest( "\""+currentModuleName.toUpperCase() +"\""+" Module Test Cases");
             modules_Names_Set.add(currentModuleName);
             modulesMap.put(currentModuleName,module) ;
             testCase_count=0;}}

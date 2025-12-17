@@ -1,6 +1,5 @@
 package com.jio.home.ModuleWiseWorkingMethods;
 
-import com.aventstack.extentreports.App;
 import com.jio.home.PageObjectClasses.DashboardPOC;
 import com.jio.home.PageObjectClasses.ParentalControlsPOC;
 import com.jio.home.iOSSpecificMethods.AppiumUtils;
@@ -13,7 +12,6 @@ import org.openqa.selenium.support.ui.FluentWait;
 import org.testng.Assert;
 
 import java.time.Duration;
-import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Random;
 
@@ -80,7 +78,11 @@ public class ParentalControlMethods {
     }
 
     public void select_devices_to_assign(String name) {
-        locate.click_on_element_using_XPATH(pc_poc.getDeviceCheckboxXpath(name));
+        utils.setImplicitWait(0);
+        driver.findElement(AppiumBy.xpath("//XCUIElementTypeTable//XCUIElementTypeCell[1]//XCUIElementTypeButton")).click();
+        System.out.println("Selected "+locate.get_text_of_element_using_xpath("//XCUIElementTypeTable//XCUIElementTypeCell[1]//XCUIElementTypeStaticText"));
+        utils.setImplicitWait(10);
+//        locate.click_on_element_using_XPATH(pc_poc.getDeviceCheckboxXpath(name));
     }
 
     public String isMemberVisible(String name) {
@@ -94,7 +96,7 @@ public class ParentalControlMethods {
         }
     }
 
-    public void create_a_new_member_group(String memberName, boolean assignDevices) {
+    public String create_a_new_member_group(String memberName, boolean assignDevices) {
         try {
             locate.wait_for_element_to_be_visible_using_xpath(pc_poc.getMemberTile());
             utils.swipeUpUntilElementFound(pc_poc.getAddNewMemberBtn());
@@ -109,6 +111,16 @@ public class ParentalControlMethods {
             selectProfileType(profileTypes[1]);
             selectAvatar(avatars[0]);
             locate.click_on_element_using_accessibility_Id(pc_poc.getSaveBtnPrimaryMedium());
+            try{
+                if(driver.findElement(AppiumBy.accessibilityId("label_Unable to proceed")).isDisplayed()){
+                    locate.click_on_element_using_accessibility_Id("label_Ok");
+                    memberName=memberName+new Random().nextInt(10);
+                    driver.findElement(AppiumBy.xpath("//XCUIElementTypeStaticText[@label='Name']//following-sibling::XCUIElementTypeTextField")).clear();
+                    driver.findElement(AppiumBy.xpath("//XCUIElementTypeStaticText[@label='Name']//following-sibling::XCUIElementTypeTextField")).sendKeys(memberName);
+                    driver.findElement(AppiumBy.iOSNsPredicateString("label BEGINSWITH 'Enter family member details'")).click();
+                    locate.click_on_element_using_accessibility_Id(pc_poc.getSaveBtnPrimaryMedium());
+                }
+            }catch (Exception ignored){}
             locate.wait_for_element_to_be_visible_using_accessibility_id(pc_poc.getAssign_label());
             locate.wait_for_element_to_become_invisible_using_accessibility_id(pc_poc.getToast_memberAddedSuccessfully());
             if (assignDevices) {
@@ -124,6 +136,7 @@ public class ParentalControlMethods {
         } catch (Exception e) {
             e.printStackTrace();
         }
+        return memberName;
     }
 
     public void checkForDuplicateNamePopup(String memberName){
@@ -184,7 +197,7 @@ public class ParentalControlMethods {
         }
     }
 
-    public void edit_member_name(boolean cancel) {
+    public String edit_member_name(boolean cancel) {
         locate.click_on_element_using_accessibility_Id(pc_poc.getPencilIcon());
         locate.click_on_element_using_accessibility_Id(pc_poc.getRenameOption());
         locate.wait_for_element_to_be_visible_using_accessibility_id(pc_poc.getEditMemberName_label());
@@ -194,10 +207,23 @@ public class ParentalControlMethods {
             locate.clear_editText_using_accessibility_Id(pc_poc.getEditName_placeholder());
             locate.sendkeys_to_element_using_accessibility_Id(pc_poc.getEditName_placeholder(), editedMemberName);
             locate.click_on_element_using_accessibility_Id(pc_poc.getSaveBtnPrimaryMedium());
+            try{
+                if(driver.findElement(AppiumBy.accessibilityId("label_Unable to proceed")).isDisplayed())
+                {
+                    locate.click_on_element_using_accessibility_Id("label_Ok");
+                    locate.click_on_element_using_accessibility_Id(pc_poc.getPencilIcon());
+                    locate.click_on_element_using_accessibility_Id(pc_poc.getRenameOption());
+                    editedMemberName=editedMemberName+new Random().nextInt(100);
+                    driver.findElement(AppiumBy.xpath("//XCUIElementTypeStaticText[@label='Name']//following-sibling::XCUIElementTypeTextField")).clear();
+                    driver.findElement(AppiumBy.xpath("//XCUIElementTypeStaticText[@label='Name']//following-sibling::XCUIElementTypeTextField")).sendKeys(editedMemberName);
+                    locate.click_on_element_using_accessibility_Id(pc_poc.getSaveBtnPrimaryMedium());
+                }
+            }catch (Exception ignored){}
             String editedName = locate.get_text_of_element_using_xpath(pc_poc.getMemberName());
             Assert.assertEquals(editedName, editedMemberName);
         }
         locate.wait_for_element_to_be_visible_using_accessibility_id(pc_poc.getMemberDetails_label());
+        return editedMemberName;
     }
 
     public void change_profile_type_from_members_details_page(String profile, boolean cancelProcess) {

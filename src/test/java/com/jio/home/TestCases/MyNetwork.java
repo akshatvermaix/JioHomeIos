@@ -151,7 +151,7 @@ public class MyNetwork extends BaseClass {
     public void applyGuestPassword() {
         network.navigateToMyNetwork("from header");
         network.navigateToGuestWiFiDetailsPage();
-        network.editGPwdTo="Guest@12345"+new Random().nextInt(10);
+        network.editGPwdTo="Guest@12345"+new Random().nextInt(100);
         network.changeGuestPassword(false);
         network.clickBackBtn();
         network.navigateToDashboard();
@@ -232,7 +232,7 @@ public class MyNetwork extends BaseClass {
         network.navigateToDashboard();
     }
 
-    @Test(priority = 25, enabled = true, description = "Verify whether Speed test of THIS DEVICE has displayed the results as expected")
+    @Test(priority = 25, enabled = false, description = "Verify whether Speed test of THIS DEVICE has displayed the results as expected")
     public void verifySpeedTestResultsForThisDevice() {
         // TODO:
     }

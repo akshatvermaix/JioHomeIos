@@ -195,7 +195,7 @@ public class AppiumUtils {
                 flag=false;
         }
         catch (Exception e){}
-        while(flag && i<=5)
+        while(flag && i<=10)
         {
             swipeUp();
             try{

@@ -24,8 +24,20 @@ public class NetworkSettingsPOC {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
     }
 
-    protected WebElement waitVisible(By locator) {
+   /* protected WebElement waitVisible(By locator) {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+    }*/
+    protected WebElement waitVisible(By locator) {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+
+        return wait.until(d -> {
+            try {
+                WebElement el = d.findElement(locator);
+                return el.isDisplayed() ? el : null;
+            } catch (Exception e) {
+                return null; // keep waiting
+            }
+        });
     }
 
     protected boolean isDisplayed(By locator) {

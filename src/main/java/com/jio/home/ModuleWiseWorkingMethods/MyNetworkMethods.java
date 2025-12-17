@@ -256,7 +256,7 @@ public class MyNetworkMethods {
     public String editGPwdTo="";
 
     public void changeGuestPassword(boolean abort){
-        String curGPwd=wait.until(ExpectedConditions.presenceOfElementLocated(AppiumBy.xpath("//XCUIElementTypeStaticText[@label='Expiry Time']//preceding-sibling::XCUIElementTypeStaticText"))).getText();
+        String curGPwd=wait.until(ExpectedConditions.presenceOfElementLocated(AppiumBy.xpath("//XCUIElementTypeStaticText[@label='Password']//following-sibling::XCUIElementTypeStaticText"))).getText();
         AddLogsInReport.infoMessage("Current Guest password is :"+curGPwd);
         wait.until(ExpectedConditions.elementToBeClickable(AppiumBy.xpath("//XCUIElementTypeStaticText[@label='Guest WiFi']//preceding-sibling::XCUIElementTypeImage[@label='edit pen icon'][2]"))).click();
         AddLogsInReport.infoMessage("Clicked on Pencil icon to edit the selected item");
@@ -276,7 +276,7 @@ public class MyNetworkMethods {
         if(abort){
             wait.until(ExpectedConditions.elementToBeClickable(AppiumBy.accessibilityId("ic_close"))).click();
             AddLogsInReport.infoMessage("Clicked on 'x' button to interrupt the flow");
-            curGPwd2=wait.until(ExpectedConditions.presenceOfElementLocated(AppiumBy.xpath("//XCUIElementTypeStaticText[@label='Expiry Time']//preceding-sibling::XCUIElementTypeStaticText"))).getText();
+            curGPwd2=wait.until(ExpectedConditions.presenceOfElementLocated(AppiumBy.xpath("//XCUIElementTypeStaticText[@label='Password']//following-sibling::XCUIElementTypeStaticText"))).getText();
             Assert.assertEquals(curGPwd,curGPwd2);
             AddLogsInReport.infoMessage("Guest Password has not changed as expected");
         }
@@ -288,7 +288,7 @@ public class MyNetworkMethods {
             AddLogsInReport.infoMessage("Clicked on Save button");
             wait.until(ExpectedConditions.visibilityOfElementLocated(AppiumBy.iOSNsPredicateString("label=='Guest password updated successfully.'")));
             AddLogsInReport.infoMessage("\"Guest password updated successfully.\" toast has been observed as expected");
-            curGPwd2=wait.until(ExpectedConditions.presenceOfElementLocated(AppiumBy.xpath("//XCUIElementTypeStaticText[@label='Expiry Time']//preceding-sibling::XCUIElementTypeStaticText"))).getText();
+            curGPwd2=wait.until(ExpectedConditions.presenceOfElementLocated(AppiumBy.xpath("//XCUIElementTypeStaticText[@label='Password']//following-sibling::XCUIElementTypeStaticText"))).getAttribute("value");
             Assert.assertNotEquals(curGPwd,curGPwd2);
             AddLogsInReport.infoMessage("Guest Password has been now changed to: "+curGPwd2);
         }
