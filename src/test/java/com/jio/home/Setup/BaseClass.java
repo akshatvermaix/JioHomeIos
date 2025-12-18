@@ -7,6 +7,7 @@ import com.jio.home.ExtentReports.AddLogsInReport;
 import com.jio.home.ExtentReports.ExtentReportListener;
 import com.jio.home.JioHomeSpecificMethods.MyHome.IOTDeviceOnboarding;
 import com.jio.home.JioHomeSpecificMethods.MyHome.MyHomeMethods;
+import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.ios.IOSDriver;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeSuite;
@@ -17,6 +18,7 @@ import java.util.Properties;
 public class BaseClass {
 
     public static IOSDriver driver;
+    public static AndroidDriver driver_STB;
     StartAndStopAllServers servers;
     ExtentReportListener listener;
 
@@ -40,10 +42,24 @@ public class BaseClass {
         iotDeviceOnboardingMethods=new IOTDeviceOnboarding();
         AddLogsInReport.driver=driver;
         ConfigureExtentReport.configExtent();
+
+        if(prop.getProperty("additional_device").equals("YES")){
+                    servers.StartAppiumServerForSTB();
+                    driver_STB= XCUITestOptionsClass.configureSTB(
+                    prop.getProperty("STB_PlatformVersion"),
+                    prop.getProperty("STB_UDID"),
+                    prop.getProperty("STB_Package"),
+                    prop.getProperty("STB_Appium_server_port"),
+                    prop.getProperty("STB_Model"));
+        }
     }
 
     @AfterSuite
     public void tearDown(){
         ConfigureExtentReport.extent.flush();
-        servers.StopAppiumServerForMobile();}
+        servers.StopAppiumServerForMobile();
+        if(prop.getProperty("additional_device").equals("YES")){
+            servers.StartAppiumServerForSTB();}
+        }
+
 }

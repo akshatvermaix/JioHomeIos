@@ -159,9 +159,9 @@ public class AppiumUtils {
         PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
         Sequence swipe = new Sequence(finger, 1);
 
-        swipe.addAction(finger.createPointerMove(Duration.ZERO, PointerInput.Origin.viewport(), startX, startY));
+        swipe.addAction(finger.createPointerMove(Duration.ZERO, PointerInput.Origin.viewport(), startX, endY));
         swipe.addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
-        swipe.addAction(finger.createPointerMove(Duration.ofMillis(700), PointerInput.Origin.viewport(), startX, endY));
+        swipe.addAction(finger.createPointerMove(Duration.ofMillis(1000), PointerInput.Origin.viewport(), startX, startY));
         swipe.addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
 
         driver.perform(Arrays.asList(swipe));
@@ -202,7 +202,9 @@ public class AppiumUtils {
                 if(driver.findElement(AppiumBy.iOSNsPredicateString(predicateString)).isDisplayed())
                     flag=false;
             }
-            catch (Exception e){i++;}
+            catch (Exception e){
+                i++;
+            }
         }
         setImplicitWait(10);
     }

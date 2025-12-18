@@ -1,10 +1,14 @@
-package com.jio.home.ModuleWiseWorkingMethods;
+package com.jio.home.TestCases;
 
 import com.aventstack.extentreports.MediaEntityBuilder;
 import com.google.common.collect.ImmutableMap;
 import com.jio.home.ExtentReports.AddLogsInReport;
+import com.jio.home.Setup.BaseClass;
+import com.jio.home.Setup.StartAndStopAllServers;
+import com.jio.home.Setup.XCUITestOptionsClass;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.AppiumDriver;
+import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.ios.IOSDriver;
 import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
@@ -30,7 +34,7 @@ import java.util.List;
 
 public class MyRemoteMethods {
 
-    /*
+
         static IOSDriver driver;
         static AppiumDriver driver_STB;
         private static FluentWait<IOSDriver> wait;
@@ -40,10 +44,11 @@ public class MyRemoteMethods {
         //    private static StringBuffer new_rsn;
         public static String edit_stb_name;
         public boolean isRenamed;
+        StartAndStopAllServers servers;
 
         public MyRemoteMethods(IOSDriver driver) {
             MyRemoteMethods.driver = driver;
-            MyRemoteMethods.driver_STB = driver;
+            MyRemoteMethods.driver_STB = BaseClass.driver_STB;
 
             wait = new FluentWait<>(driver)
                     .withTimeout(Duration.ofSeconds(20))        // Total wait time
@@ -60,6 +65,7 @@ public class MyRemoteMethods {
             rsn ="";
 //        new_rsn = new StringBuffer(rsn).insert(9, '0');
             ((IOSDriver) driver).terminateApp("com.apple.Preferences");
+            servers=new StartAndStopAllServers();
         }
 
         public void setstb() {
@@ -84,13 +90,20 @@ public class MyRemoteMethods {
         {
             try {
                 System.out.println("Handling line-1");
-                StartAndStopAllServers.
-                BaseClass_iOS.quitMobileServer();
-                BaseClass_iOS.configureMobile();
+                servers.StopAppiumServerForMobile();
+                servers.StartAppiumServerForMobile();
+                driver= XCUITestOptionsClass.configureMobile();
                 System.out.println("Handling line-3");
-                BaseClass_iOS.quitSTBServer();
-                BaseClass_iOS.configureSTB();
-                SetupApp();
+                servers.StopAppiumServerForSTB();
+                servers.StartAppiumServerForSTB();
+                BaseClass.driver_STB=XCUITestOptionsClass.configureSTB(
+                        XCUITestOptionsClass.prop.getProperty("STB_PlatformVersion"),
+                        XCUITestOptionsClass.prop.getProperty("STB_UDID"),
+                        XCUITestOptionsClass.prop.getProperty("STB_Package"),
+                        XCUITestOptionsClass.prop.getProperty("STB_Appium_server_port"),
+                        XCUITestOptionsClass.prop.getProperty("STB_Model")
+                );
+                new MyRemoteMethods(driver);
                 setstb();
             }
             catch (Exception d){d.printStackTrace();}
@@ -231,7 +244,7 @@ public class MyRemoteMethods {
                     driver.executeScript("mobile: alert", ImmutableMap.of("action", "accept"));
                     AddLogsInReport.infoMessage( "BT Paircode accepted");
                     wait.until(ExpectedConditions.visibilityOfElementLocated(AppiumBy.accessibilityId("label_Enter the pairing code displayed on your TV")));
-                    String pcode = BaseClass_iOS.fetch_paircode();
+                    String pcode = fetch_paircode();
                     for (char c : pcode.toCharArray())
                         wait.until(ExpectedConditions.presenceOfElementLocated(AppiumBy.accessibilityId("label_" + c))).click();
                     AddLogsInReport.infoMessage( "Entered the Paircode");
@@ -262,6 +275,14 @@ public class MyRemoteMethods {
                 Assert.fail();
             }
         }
+
+    public static String fetch_paircode()
+    {
+        WebDriverWait wait=new WebDriverWait(driver_STB,Duration.ofSeconds(10));
+        wait.until(ExpectedConditions.presenceOfElementLocated(AppiumBy.id("com.jio.remote.btserver:id/pair_pin_view")));
+        WebElement pair_code=driver_STB.findElement(By.xpath("//android.widget.TextView[@resource-id='com.jio.remote.btserver:id/pin']"));
+        return pair_code.getText();
+    }
 
         public void rename() {
             try {
@@ -481,7 +502,7 @@ public class MyRemoteMethods {
                 BufferedImage img2 = ImageIO.read(baseImage);
 
                 if (img1.getWidth() != img2.getWidth() || img1.getHeight() != img2.getHeight()) {
-                    AddLogsInReport.failMessage( "Sizes did not match", MediaEntityBuilder.createScreenCaptureFromBase64String(s).build());
+                    AddLogsInReport.failMessage( "Sizes did not match", s);
                     System.out.println("Sizes did not match");
                     return false;
                 }
@@ -596,7 +617,7 @@ public class MyRemoteMethods {
             g.drawImage(img1, 0, 0, null); // Use img1 as base
 
             // Store all difference points
-            java.util.List<java.awt.Point> diffPoints = new ArrayList<>();
+            List<Point> diffPoints = new ArrayList<>();
 
             for (int y = 0; y < height; y++) {
                 for (int x = 0; x < width; x++) {
@@ -604,14 +625,14 @@ public class MyRemoteMethods {
                     int rgb2 = img2.getRGB(x, y);
 
                     if (!arePixelsSimilar(rgb1, rgb2)) {
-                        diffPoints.add(new java.awt.Point(x, y));
+                        diffPoints.add(new Point(x, y));
                     }
                 }
             }
 
             // Draw bounding boxes around clusters of difference points
             if (!diffPoints.isEmpty()) {
-                java.awt.Rectangle boundingBox = getBoundingBox(diffPoints);
+                Rectangle boundingBox = getBoundingBox(diffPoints);
                 g.setColor(new Color(255, 0, 0, 150)); // Semi-transparent red
                 g.setStroke(new BasicStroke(7));
                 g.drawRect(boundingBox.x, boundingBox.y, boundingBox.width, boundingBox.height);
@@ -630,7 +651,7 @@ public class MyRemoteMethods {
                     Math.abs(c1.getBlue() - c2.getBlue()) <= DIFF_THRESHOLD;
         }
 
-        private static java.awt.Rectangle getBoundingBox(java.util.List<Point> points) {
+        private static Rectangle getBoundingBox(List<Point> points) {
             int minX = points.stream().mapToInt(p -> p.x).min().orElse(0);
             int minY = points.stream().mapToInt(p -> p.y).min().orElse(0);
             int maxX = points.stream().mapToInt(p -> p.x).max().orElse(0);
@@ -655,7 +676,7 @@ public class MyRemoteMethods {
         }
 
         public WebElement findFocusedAppOnSTBHomeScreen() {
-            java.util.List<WebElement> l1 = driver_STB.findElements(AppiumBy.xpath("//android.widget.RelativeLayout"));
+            List<WebElement> l1 = driver_STB.findElements(AppiumBy.xpath("//android.widget.RelativeLayout"));
             WebElement elez1 = null;
             int p1 = 1;
             boolean b = false;
@@ -688,7 +709,7 @@ public class MyRemoteMethods {
             while(elez1==null && p1<10)
             {
                 wait.until(ExpectedConditions.elementToBeClickable(AppiumBy.xpath("//XCUIElementTypeButton[@label='D-pad Down']"))).click();
-                java.util.List<WebElement> l1= driver_STB.findElements(AppiumBy.xpath("//android.widget.GridView/android.widget.RelativeLayout"));
+                List<WebElement> l1= driver_STB.findElements(AppiumBy.xpath("//android.widget.GridView/android.widget.RelativeLayout"));
                 for (int i =l1.size(); i >=1 ; i--)
                 {
                     elez1=new WebDriverWait(driver_STB,Duration.ofSeconds(30)).until(ExpectedConditions.elementToBeClickable(AppiumBy.xpath("//android.widget.GridView/android.widget.RelativeLayout["+i+"]")));
@@ -868,7 +889,7 @@ public class MyRemoteMethods {
 
         public String getVolumeLevel(String muteStatus) {
             try {
-                Process process = Runtime.getRuntime().exec("adb -s " + BaseClass_iOS.STBudid + " shell dumpsys audio | grep -A 10 \"STREAM_MUSIC\"");
+                Process process = Runtime.getRuntime().exec("adb -s " + XCUITestOptionsClass.prop.getProperty("STB_UDID") + " shell dumpsys audio | grep -A 10 \"STREAM_MUSIC\"");
                 BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
                 StringBuilder output = new StringBuilder();
                 String line;
@@ -1045,15 +1066,21 @@ public class MyRemoteMethods {
                         m++;}
                     catch (Exception e){e.printStackTrace();m++;}}
                 wait_Stb.until(ExpectedConditions.elementToBeClickable(AppiumBy.id("com.jio.web:id/home_top_search_view"))).clear();
-                BaseClass_iOS.quitSTBServer();
+                servers.StopAppiumServerForSTB();
                 Thread.sleep(2000);
                 String inputtxt = "previt";
                 for (int i = 0; i < inputtxt.length(); i++)
                     wait.until(ExpectedConditions.elementToBeClickable(AppiumBy.accessibilityId(String.valueOf(inputtxt.charAt(i)).toLowerCase()))).click();
                 AddLogsInReport.infoMessage("Entered the text using keypad of soft-remote");
-                BaseClass_iOS.configureSTB();
-                Thread.sleep(2000);
-                SetupApp();
+                XCUITestOptionsClass.configureSTB(
+                        XCUITestOptionsClass.prop.getProperty("STB_PlatformVersion"),
+                        XCUITestOptionsClass.prop.getProperty("STB_UDID"),
+                        XCUITestOptionsClass.prop.getProperty("STB_Package"),
+                        XCUITestOptionsClass.prop.getProperty("STB_Appium_server_port"),
+                        XCUITestOptionsClass.prop.getProperty("STB_Model")
+                        );
+                    Thread.sleep(2000);
+                new MyRemoteMethods(driver);
                 String txtrcd = wait_Stb.until(ExpectedConditions.elementToBeClickable(AppiumBy.id("com.jio.web:id/home_top_search_view"))).getText();
                 String  txt2=wait.until(ExpectedConditions.visibilityOfElementLocated(AppiumBy.xpath("//XCUIElementTypeTextField"))).getText();
                 if (txt2.equals(txtrcd))
@@ -1076,6 +1103,4 @@ public class MyRemoteMethods {
                 setstb();
                 Assert.fail();}
         }
-
-     */
 }
