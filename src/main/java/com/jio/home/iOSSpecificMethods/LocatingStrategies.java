@@ -2,11 +2,19 @@ package com.jio.home.iOSSpecificMethods;
 
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.ios.IOSDriver;
+import org.openqa.selenium.Rectangle;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.FluentWait;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.time.Duration;
+import java.util.Base64;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class LocatingStrategies {
 
@@ -16,6 +24,10 @@ public class LocatingStrategies {
     public LocatingStrategies(IOSDriver driver){
         this.driver=driver;
         wait=new FluentWait<>(driver).pollingEvery(Duration.ofMillis(5)).withTimeout(Duration.ofSeconds(10));
+        this.driver.setSettings(Map.of(
+                "imageMatchThreshold", 0.7,
+                "fixImageTemplateScale", true,
+                "fixImageTemplateSize", true));
     }
 
     public void click_on_element_using_accessibility_Id(String accessibility_id){
@@ -136,5 +148,35 @@ public class LocatingStrategies {
 
     public WebElement get_webelement_using_predicate_string(String preciateString){
        return  wait.until(ExpectedConditions.presenceOfElementLocated(AppiumBy.iOSNsPredicateString(preciateString)));
+    }
+
+    public void clickElementBasedOnImage(String imageName) {
+        try {
+            byte[] fileContent = null;
+            fileContent = Files.readAllBytes(Paths.get(System.getProperty("user.dir") + "/src/main/java/com/jio/home/Images/" + imageName + ".png"));
+            String base64Image = Base64.getEncoder().encodeToString(fileContent);
+            WebElement button =driver.findElement(AppiumBy.image(base64Image));
+            button.click();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void clickElementBasedOnImage_identicalCase(String imageName) {
+        try {
+            driver.setSettings(Map.of(
+                    "imageMatchThreshold", 0.7,
+                    "fixImageTemplateScale", true,
+                    "fixImageTemplateSize", true
+            ));
+
+            byte[] fileContent = null;
+            fileContent = Files.readAllBytes(Paths.get(System.getProperty("user.dir") + "/src/main/java/com/jio/home/Images/" + imageName + ".png"));
+            String base64Image = Base64.getEncoder().encodeToString(fileContent);
+            List<WebElement> l=driver.findElements(AppiumBy.image(base64Image));
+            l.get(0).click();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }
