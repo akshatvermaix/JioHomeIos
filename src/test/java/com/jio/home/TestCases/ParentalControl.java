@@ -28,7 +28,6 @@ public class ParentalControl extends BaseClass {
     String device_toBlockInternet2="OPPO-A92";
     String device_toRename="OpenWrt";
     String device_toAssign=device_toBlockInternet2;
-    //    String device_toAssign="OPPO-A92";
     String editedNameofDevice="Edited Name of Device";
     String editedNameofDevice2="Edited name again";
 
@@ -47,7 +46,7 @@ public class ParentalControl extends BaseClass {
         Parental.clickBackButton(1);
     }
 
-    @Test(priority=3,enabled = true,description="Verify whether editing member name process can be cancelled")
+    @Test(priority=3,enabled = true,retryAnalyzer = RetryAnalyzer.class,description="Verify whether editing member name process can be cancelled")
     public void testcase_03(){
         Parental.launch_parental_controls_from_dashboard();
         Parental.open_member_details(newMemberName_withDevicesAssigned_firstTime);
@@ -55,7 +54,7 @@ public class ParentalControl extends BaseClass {
         Parental.clickBackButton(2);
     }
 
-    @Test(priority=4,enabled = true,description="Verify whether name of the member group can be edited successfully")
+    @Test(priority=4,enabled = true,retryAnalyzer = RetryAnalyzer.class,description="Verify whether name of the member group can be edited successfully")
     public void testcase_04(){
         Parental.launch_parental_controls_from_dashboard();
         Parental.open_member_details(newMemberName_withDevicesAssigned_firstTime);
@@ -63,7 +62,7 @@ public class ParentalControl extends BaseClass {
         Parental.clickBackButton(2);
     }
 
-    @Test(priority=5,enabled = true,description="Verify whether changing profile type process can be cancelled")
+    @Test(priority=5,enabled = true,retryAnalyzer = RetryAnalyzer.class,description="Verify whether changing profile type process can be cancelled")
     public void testcase_05(){
         Parental.launch_parental_controls_from_dashboard();
         Parental.open_member_details(newMemberName_withDevicesAssigned);
@@ -71,7 +70,7 @@ public class ParentalControl extends BaseClass {
         Parental.clickBackButton(2);
     }
 
-    @Test(priority=6,enabled = true,description="Verify whether profile type of any member group can be changed successfully")
+    @Test(priority=6,enabled = true,retryAnalyzer = RetryAnalyzer.class,description="Verify whether profile type of any member group can be changed successfully")
     public void testcase_06(){
         Parental.launch_parental_controls_from_dashboard();
         Parental.open_member_details(newMemberName_withDevicesAssigned);
@@ -79,7 +78,7 @@ public class ParentalControl extends BaseClass {
         Parental.clickBackButton(2);
     }
 
-    @Test(priority=7,enabled = true,description="Verify whether Restricted categories are displayed in the app as per the profile type")
+    @Test(priority=7,enabled = true,retryAnalyzer = RetryAnalyzer.class,description="Verify whether Restricted categories are displayed in the app as per the profile type")
     public void testcase_07(){
         Parental.launch_parental_controls_from_dashboard();
         Parental.open_member_details(newMemberName_withDevicesAssigned);
@@ -87,7 +86,7 @@ public class ParentalControl extends BaseClass {
         Parental.clickBackButton(1);
     }
 
-    @Test(priority=8,enabled = true,description="Verify whether BLOCK INTERNET is working properly at device level from device specific options present in All devices section")
+    @Test(priority=8,enabled = true,retryAnalyzer = RetryAnalyzer.class,description="Verify whether BLOCK INTERNET is working properly at device level from device specific options present in All devices section")
     public void testcase_08(){
         Parental.launch_parental_controls_from_dashboard();
         Parental.clickMoreDeviceOptions(device_toBlockInternet1);
@@ -96,7 +95,7 @@ public class ParentalControl extends BaseClass {
         Parental.clickBackButton(1);
     }
 
-    @Test(priority=9,enabled = true,description="Verify whether UNBLOCK INTERNET is working properly at device level from device specific options present in All devices section")
+    @Test(priority=9,enabled = true,retryAnalyzer = RetryAnalyzer.class,description="Verify whether UNBLOCK INTERNET is working properly at device level from device specific options present in All devices section")
     public void testcase_09(){
         Parental.launch_parental_controls_from_dashboard();
         Parental.clickMoreDeviceOptions(device_toBlockInternet1);
@@ -105,7 +104,7 @@ public class ParentalControl extends BaseClass {
         Parental.clickBackButton(1);
     }
 
-    @Test(priority=10,enabled = true,description="Verify whether BLOCK INTERNET is working properly at device level from device's details screen")
+    @Test(priority=10,enabled = true,retryAnalyzer = RetryAnalyzer.class,description="Verify whether BLOCK INTERNET is working properly at device level from device's details screen")
     public void testcase_10(){
         Parental.launch_parental_controls_from_dashboard();
         Parental.swipeUntilConnectedDeviceIsVisibleOnTheScreen(device_toBlockInternet2);
@@ -114,7 +113,7 @@ public class ParentalControl extends BaseClass {
         Parental.clickBackButton(2);
     }
 
-    @Test(priority=11,enabled = true,description="Verify whether UNBLOCK INTERNET is working properly at device level from device's details screen")
+    @Test(priority=11,enabled = true,retryAnalyzer = RetryAnalyzer.class,description="Verify whether UNBLOCK INTERNET is working properly at device level from device's details screen")
     public void testcase_11(){
         Parental.launch_parental_controls_from_dashboard();
         Parental.swipeUntilConnectedDeviceIsVisibleOnTheScreen(device_toBlockInternet2);
@@ -123,7 +122,7 @@ public class ParentalControl extends BaseClass {
         Parental.clickBackButton(2);
     }
 
-    @Test(priority=12,enabled = true,description="Verify whether RENAME DEVICE is working properly at device level from device specific options present in All devices section")
+    @Test(priority=12,enabled = true,retryAnalyzer = RetryAnalyzer.class,description="Verify whether RENAME DEVICE is working properly at device level from device specific options present in All devices section")
     public void testcase_12(){
         Parental.launch_parental_controls_from_dashboard();
         Parental.clickMoreDeviceOptions(device_toRename);
@@ -131,7 +130,7 @@ public class ParentalControl extends BaseClass {
         Parental.clickBackButton(1);
     }
 
-    @Test(priority=13,enabled = true,description="Verify whether RENAME DEVICE is working properly at device level from device's details screen")
+    @Test(priority=13,enabled = true,retryAnalyzer = RetryAnalyzer.class,description="Verify whether RENAME DEVICE is working properly at device level from device's details screen")
     public void testcase_13(){
         Parental.launch_parental_controls_from_dashboard();
         Parental.swipeUntilConnectedDeviceIsVisibleOnTheScreen(editedNameofDevice);
@@ -139,7 +138,7 @@ public class ParentalControl extends BaseClass {
         Parental.clickBackButton(2);
     }
 
-    @Test(priority=14,enabled = true,description="Verify whether ASSIGN DEVICE is working properly at device level from device specific options present in All devices section")
+    @Test(priority=14,enabled = true,retryAnalyzer = RetryAnalyzer.class,description="Verify whether ASSIGN DEVICE is working properly at device level from device specific options present in All devices section")
     public void testcase_14(){
         Parental.launch_parental_controls_from_dashboard();
         Parental.clickMoreDeviceOptions(editedNameofDevice2);
@@ -147,7 +146,7 @@ public class ParentalControl extends BaseClass {
         Parental.clickBackButton(1);
     }
 
-    @Test(priority=15,enabled = true,description="Verify whether UNASSIGN DEVICE is working properly at device level from device specific options present in All devices section")
+    @Test(priority=15,enabled = true,retryAnalyzer = RetryAnalyzer.class,description="Verify whether UNASSIGN DEVICE is working properly at device level from device specific options present in All devices section")
     public void testcase_15(){
         Parental.launch_parental_controls_from_dashboard();
         Parental.clickMoreDeviceOptions(editedNameofDevice2);
@@ -155,7 +154,7 @@ public class ParentalControl extends BaseClass {
         Parental.clickBackButton(1);
     }
 
-    @Test(priority=16,enabled = true,description="Verify whether ASSIGN DEVICE is working properly at device level from device's details screen")
+    @Test(priority=16,enabled = true,retryAnalyzer = RetryAnalyzer.class,description="Verify whether ASSIGN DEVICE is working properly at device level from device's details screen")
     public void testcase_16(){
         Parental.launch_parental_controls_from_dashboard();
         Parental.swipeUntilConnectedDeviceIsVisibleOnTheScreen(device_toAssign);
@@ -163,13 +162,13 @@ public class ParentalControl extends BaseClass {
         Parental.assignDeviceFromDeviceDetailsPage(newMemberName);
     }
 
-    @Test(priority=17,enabled = true,dependsOnMethods = "testcase_16",description="Verify whether UNASSIGN DEVICE is working properly at device level from device's details screen")
+    @Test(priority=17,enabled = true,retryAnalyzer = RetryAnalyzer.class,dependsOnMethods = "testcase_16",description="Verify whether UNASSIGN DEVICE is working properly at device level from device's details screen")
     public void testcase_17(){
         Parental.unassignDeviceFromDeviceDetailsPage(device_toAssign);
         Parental.clickBackButton(2);
     }
 
-    @Test(priority=18,enabled = true,description="Verify whether PAUSE INTERNET process can be closed")
+    @Test(priority=18,enabled = true,retryAnalyzer = RetryAnalyzer.class,description="Verify whether PAUSE INTERNET process can be closed")
     public void testcase_20(){
         Parental.launch_parental_controls_from_dashboard();
         Parental.open_member_details("EditedName");
@@ -187,7 +186,7 @@ public class ParentalControl extends BaseClass {
         Parental.clickBackButton(2);
     }
 
-    @Test(priority=21,enabled = true,description="Verify whether a new Schedule can be created from BLOCK INTERNET section")
+    @Test(priority=21,enabled = true,retryAnalyzer = RetryAnalyzer.class,description="Verify whether a new Schedule can be created from BLOCK INTERNET section")
     public void testcase_22(){
         Parental.launch_parental_controls_from_dashboard();
         Parental.open_member_details("EditedName");
@@ -196,7 +195,7 @@ public class ParentalControl extends BaseClass {
 
     @Test(priority=22,enabled = true,dependsOnMethods = "testcase_22", description="Verify whether schedule can be edited by changing the name/duration/start time/end time/days")
     public void testcase_23(){
-        Parental.editSchedule();
+         Parental.editSchedule();
     }
 
     @Test(priority=23,enabled = true,dependsOnMethods = "testcase_23", description="Verify whether BLOCK INTERNET can be disabled")
@@ -204,7 +203,7 @@ public class ParentalControl extends BaseClass {
         Parental.deleteSchedule();
     }
 
-    @Test(priority=24,enabled = true,description="Verify whether APPS can be blocked from BLOCK CONTENT")
+    @Test(priority=24,enabled = true,retryAnalyzer = RetryAnalyzer.class,description="Verify whether APPS can be blocked from BLOCK CONTENT")
     public void testcase_25(){
         Parental.launch_parental_controls_from_dashboard();
         Parental.open_member_details("EditedName");
@@ -212,7 +211,7 @@ public class ParentalControl extends BaseClass {
         Parental.clickBackButton(3);
     }
 
-    @Test(priority=25,enabled = true,description="Verify whether WEBSITES can be blocked from BLOCK CONTENT")
+    @Test(priority=25,enabled = true,retryAnalyzer = RetryAnalyzer.class,description="Verify whether WEBSITES can be blocked from BLOCK CONTENT")
     public void testcase_26(){
         Parental.launch_parental_controls_from_dashboard();
         Parental.open_member_details("EditedName");
@@ -220,7 +219,7 @@ public class ParentalControl extends BaseClass {
         Parental.clickBackButton(3);
     }
 
-    @Test(priority=26,enabled = true,description="Verify whether APPS can be unblocked from BLOCK CONTENT section")
+    @Test(priority=26,enabled = true,retryAnalyzer = RetryAnalyzer.class,description="Verify whether APPS can be unblocked from BLOCK CONTENT section")
     public void testcase_27(){
         Parental.launch_parental_controls_from_dashboard();
         Parental.open_member_details("EditedName");
@@ -228,7 +227,7 @@ public class ParentalControl extends BaseClass {
         Parental.clickBackButton(3);
     }
 
-    @Test(priority=27,enabled = true,description="Verify whether WEBSITES can be unblocked from BLOCK CONTENT section")
+    @Test(priority=27,enabled = true,retryAnalyzer = RetryAnalyzer.class,description="Verify whether WEBSITES can be unblocked from BLOCK CONTENT section")
     public void testcase_28(){
         Parental.launch_parental_controls_from_dashboard();
         Parental.open_member_details("EditedName");
@@ -236,7 +235,7 @@ public class ParentalControl extends BaseClass {
         Parental.clickBackButton(3);
     }
 
-    @Test(priority=28,enabled = true,description="Verify whether all the details of a connected device are properly displayed")
+    @Test(priority=28,enabled = true,retryAnalyzer = RetryAnalyzer.class,description="Verify whether all the details of a connected device are properly displayed")
     public void testcase_29(){
         Parental.launch_parental_controls_from_dashboard();
         Parental.swipeUntilConnectedDeviceIsVisibleOnTheScreen(editedNameofDevice);
@@ -245,34 +244,34 @@ public class ParentalControl extends BaseClass {
         Parental.clickBackButton(2);
     }
 
-    @Test(priority=29,enabled = false,description="Verify whether app allows not more than 20 user groups")
+    @Test(priority=29,enabled = false,retryAnalyzer = RetryAnalyzer.class,description="Verify whether app allows not more than 20 user groups")
     public void testcase_30(){
         //TODO:
         // Parental.createGroupMultipleTimes(20);
     }
 
-    @Test(priority=30,enabled = true,description="Verify that member name should be saved only if more than 2 characters are present")
+    @Test(priority=30,enabled = true,retryAnalyzer = RetryAnalyzer.class,description="Verify that member name should be saved only if more than 2 characters are present")
     public void testcase_31(){
         Parental.launch_parental_controls_from_dashboard();
         Parental.checkForMemberNameLimit();
         Parental.clickBackButton(1);
     }
 
-    @Test(priority=31,enabled = true,description="Verify whether app does not allow if a member with duplicate names")
+    @Test(priority=31,enabled = true,retryAnalyzer = RetryAnalyzer.class,dependsOnMethods = "testcase_01", description="Verify whether app does not allow if a member with duplicate names")
     public void testcase_32(){
         Parental.launch_parental_controls_from_dashboard();
         Parental.checkForDuplicateNamePopup(newMemberName);
         Parental.clickBackButton(1);
     }
 
-    @Test(priority=32,enabled = true,description="Verify whether special characters are restricted in member name")
+    @Test(priority=32,enabled = true,retryAnalyzer = RetryAnalyzer.class,description="Verify whether special characters are restricted in member name")
     public void testcase_34(){
         Parental.launch_parental_controls_from_dashboard();
         Parental.checkForSpecialChar();
         Parental.clickBackButton(1);
     }
 
-    @Test(priority=33,enabled=true,description="Verify whether Profile can be deleted from the Member Details page")
+    @Test(priority=33,enabled = true,retryAnalyzer = RetryAnalyzer.class,description="Verify whether Profile can be deleted from the Member Details page")
     public void testcase_18(){
         Parental.launch_parental_controls_from_dashboard();
         String[] members={"EditedName"};

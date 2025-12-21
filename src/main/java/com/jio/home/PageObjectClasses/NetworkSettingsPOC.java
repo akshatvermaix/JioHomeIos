@@ -24,9 +24,12 @@ public class NetworkSettingsPOC {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
     }
 
-   /* protected WebElement waitVisible(By locator) {
+   /*
+   protected WebElement waitVisible(By locator) {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
-    }*/
+    }
+    */
+
     protected WebElement waitVisible(By locator) {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
 

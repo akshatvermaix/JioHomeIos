@@ -1,6 +1,7 @@
 package com.jio.home.iOSSpecificMethods;
 
 import io.appium.java_client.AppiumBy;
+import io.appium.java_client.Setting;
 import io.appium.java_client.ios.IOSDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -177,7 +178,8 @@ public class LocatingStrategies {
         return false;
     }
 
-    public void clickElementBasedOnImage_identicalCase(String imageName) {
+    String shimmer_pc_preload_base64="";
+    public void preLoadImage(String imageName){
         try {
             driver.setSettings(Map.of(
                     "imageMatchThreshold", 0.7,
@@ -187,9 +189,42 @@ public class LocatingStrategies {
 
             byte[] fileContent = null;
             fileContent = Files.readAllBytes(Paths.get(System.getProperty("user.dir") + "/src/main/java/com/jio/home/Images/" + imageName + ".png"));
+            shimmer_pc_preload_base64= Base64.getEncoder().encodeToString(fileContent);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void waitForInvisibilityOfShimmerOfPC(){
+        try {
+            driver.setSettings(Map.of(
+                    "imageMatchThreshold", 0.7,
+                    "fixImageTemplateScale", true,
+                    "fixImageTemplateSize", true
+            ));
+            new FluentWait<>(driver).withTimeout(Duration.ofSeconds(5)).pollingEvery(Duration.ofMillis(2)).until(ExpectedConditions.invisibilityOfElementLocated(AppiumBy.image(shimmer_pc_preload_base64)));
+            System.out.println("Image disappeared");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void clickElementBasedOnImage_identicalCase(String imageName,int i) {
+        try {
+            driver.setSetting(Setting.IMAGE_MATCH_THRESHOLD, 0.6);
+
+            driver.setSettings(Map.of(
+                    "imageMatchThreshold", 0.5,
+                    "fixImageTemplateScale", true,
+                    "fixImageTemplateSize", true
+            ));
+
+            byte[] fileContent = null;
+            fileContent = Files.readAllBytes(Paths.get(System.getProperty("user.dir") + "/src/main/java/com/jio/home/Images/" + imageName + ".png"));
             String base64Image = Base64.getEncoder().encodeToString(fileContent);
             List<WebElement> l=driver.findElements(AppiumBy.image(base64Image));
-            l.get(0).click();
+            System.out.println("LIST SIZE is ="+l.size());
+            l.get(i).click();
         } catch (Exception e) {
             e.printStackTrace();
         }

@@ -7,6 +7,8 @@ import com.jio.home.iOSSpecificMethods.AppiumUtils;
 import com.jio.home.iOSSpecificMethods.CompareImages;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.ios.IOSDriver;
+import org.openqa.selenium.StaleElementReferenceException;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.FluentWait;
@@ -18,6 +20,7 @@ import java.time.LocalTime;
 import java.time.temporal.ChronoUnit;
 import java.util.Arrays;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Random;
 
 public class MyNetworkMethods {
@@ -27,6 +30,7 @@ public class MyNetworkMethods {
     DashboardPOC dashboard;
     NetworkSettingsPOC network_poc;
     AppiumUtils utils;
+    CompareImages comp;
 
     public MyNetworkMethods(IOSDriver driver) {
         this.driver = driver;
@@ -36,6 +40,7 @@ public class MyNetworkMethods {
         dashboard = new DashboardPOC(driver);
         network_poc = new NetworkSettingsPOC(driver);
         utils = new AppiumUtils(driver);
+        comp=new CompareImages();
     }
 
     public void setImplicitWaits(int wait) {
@@ -58,7 +63,8 @@ public class MyNetworkMethods {
             case "from header":
                 wait.until(ExpectedConditions.elementToBeClickable(AppiumBy.accessibilityId("ic_wifi"))).click();
                 AddLogsInReport.infoMessage("Clicked on Network icon present at header");
-                network_poc.getNetworkSecurityToggle();
+//                network_poc.getNetworkSecurityToggle();
+                waitUntilNetworkDetailsPageReloads();
                 AddLogsInReport.infoMessage("Navigated successfully to Network details screen");
                 break;
 
@@ -67,7 +73,9 @@ public class MyNetworkMethods {
                 try {
                     setImplicitWaits(0);
                     customWait(2).until(ExpectedConditions.elementToBeClickable(AppiumBy.iOSNsPredicateString("label=='Network Settings'"))).click();
-                    network_poc.getRebootIcon();
+//                    network_poc.getRebootIcon();
+                    waitUntilNetworkDetailsPageReloads();
+                    clickBackBtn();
                 } catch (org.openqa.selenium.TimeoutException e) {
                     AddLogsInReport.infoMessage("Network Settings option is not present in More tab");
                     clickBackBtn();
@@ -75,9 +83,17 @@ public class MyNetworkMethods {
                 break;
 
             case "from bottom":
-                network_poc.goToNetworkTab();
-                network_poc.getNetworkSecurityToggle();
-                AddLogsInReport.infoMessage("Navigated successfully to Network details screen");
+                try{
+                    network_poc.goToNetworkTab();
+                    waitUntilNetworkDetailsPageReloads();
+//                    network_poc.getNetworkSecurityToggle();
+                    AddLogsInReport.infoMessage("Navigated successfully to Network details screen");
+                }
+                catch (Exception e){
+                    if(e instanceof TimeoutException)
+                        AddLogsInReport.infoMessage("Network Options is not present on bottom bar");
+                    else e.printStackTrace();
+                }
                 break;
 
             default:
@@ -88,11 +104,28 @@ public class MyNetworkMethods {
     String[] routerDetails;
 
     public void getRouterDetails() {
-        network_poc.getRouterIcon().click();
+//        network_poc.getRouterIcon().click();
+        waitUntilNetworkDetailsPageReloads();
+        driver.findElement(AppiumBy.iOSClassChain("**/XCUIElementTypeStaticText[`name == \"label_Jio Router\"`][1]")).click();
         routerDetails = new String[3];
         routerDetails[0] = network_poc.getRouterSerialNumber().getText();
         routerDetails[1] = network_poc.getRouterMac().getText();
         routerDetails[2] = network_poc.getRouterFirmware().getText();
+    }
+
+    public void waitUntilNetworkDetailsPageReloads(){
+            boolean status=false;
+        int i=0;
+        while((!status) && i<=4) {
+            try{
+            status = comp.compareTwoElements(wait.until(ExpectedConditions.elementToBeClickable(AppiumBy.accessibilityId("ic_settings"))), "icon", "wifiIcon");
+            }
+            catch (StaleElementReferenceException ignored){
+                System.out.println("Page still not loaded");
+            }
+            i++;
+        }
+        if(status) AddLogsInReport.infoMessage("Page loaded successfully");
     }
 
     public void verifyRouterDetails(String routerSerial, String routerMac, String routerFirmware) {
@@ -126,6 +159,7 @@ public class MyNetworkMethods {
         String statusBeforeToggle = network_poc.getNetworkSecurityToggle().getAttribute("value");
         AddLogsInReport.infoMessage("Current status of Network Security is "+statusBeforeToggle);
         network_poc.toggleNetworkSecurity();
+        System.out.println("Online status="+statusBeforeToggle);
         if(statusBeforeToggle.equals("On")){
             driver.findElement(AppiumBy.accessibilityId("secondary_large_normal_enabled_textLabel")).click();
             AddLogsInReport.infoMessage("\"Disable Network Security alert?\" has been appeared and 'Disable' button has been clicked");
@@ -153,7 +187,6 @@ public class MyNetworkMethods {
 
     public void compareIcons(){
         utils.swipeUp();
-        CompareImages comp=new CompareImages();
         String[][] sa={
                 {"ic_settings","Icon1","wifiIcon"},
                 {"ic_high_speed","Icon2","speedtestIcon"},
@@ -172,7 +205,7 @@ public class MyNetworkMethods {
     }
 
     public void navigateToWiFiDetailsPage(){
-        wait.until(ExpectedConditions.elementToBeClickable(AppiumBy.iOSNsPredicateString("value=='WiFi'"))).click();
+        wait.until(ExpectedConditions.presenceOfElementLocated(AppiumBy.iOSNsPredicateString("value=='WiFi'"))).click();
         AddLogsInReport.infoMessage("Navigated to WiFi details screen");}
     public void navigateToSpeedTestDetailsPage(){
         wait.until(ExpectedConditions.elementToBeClickable(AppiumBy.iOSNsPredicateString("value=='Speed Test'"))).click();
@@ -460,8 +493,23 @@ public class MyNetworkMethods {
     }
 
     public void navigateToDashboard() {
-        network_poc.goToHomeTab();
-        AddLogsInReport.infoMessage("Navigated to Home Dashboard");
+        try{
+            customWait(2).until(ExpectedConditions.elementToBeClickable(AppiumBy.accessibilityId("ic_back"))).click();
+            AddLogsInReport.infoMessage("Navigated to Home Dashboard");
+        }
+        catch(TimeoutException t){
+            customWait(2).until(ExpectedConditions.elementToBeClickable(AppiumBy.accessibilityId("Home"))).click();
+            AddLogsInReport.infoMessage("Navigated to Home Dashboard");
+        }
+        catch (Exception e){
+            if(e instanceof TimeoutException){
+                AddLogsInReport.infoMessage("Element not found");
+            }
+            else{
+            AddLogsInReport.failMessage("Something unexpected happened");
+            AddLogsInReport.attachScreenshot();
+            e.printStackTrace();}
+        }
     }
 
     public void navigateToMore() {

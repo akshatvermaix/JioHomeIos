@@ -81,7 +81,7 @@ public class AutomationMethods {
         setSunriseOrSunset(sunType);
         clickOnAddButtonOfAddTriggers();
         String curDevice = setActionsOfAnotherDevice(deviceName);
-        deviceTriggers(curDevice);
+//        deviceTriggers(curDevice);
         clickOnAddButtonOfAddTriggers();
         setSensorDetectsAnActivity(sensor, status);
         clickOnAddButtonOfAddTriggers();
@@ -194,6 +194,13 @@ public class AutomationMethods {
         wait.until(ExpectedConditions.elementToBeClickable(AppiumBy.accessibilityId("Delete"))).click();
         AddLogsInReport.infoMessage("Selected Delete option and automation has been deleted successfully");
     }
+    public void deleteAutomation2() {
+        wait.until(ExpectedConditions.elementToBeClickable(AppiumBy.xpath("//XCUIElementTypeStaticText[8]"))).click();
+        wait.until(ExpectedConditions.presenceOfElementLocated(AppiumBy.accessibilityId("ic_notification"))).click();
+        AddLogsInReport.infoMessage("Clicked on 3 dot menu present a top right corner");
+        wait.until(ExpectedConditions.elementToBeClickable(AppiumBy.accessibilityId("Delete"))).click();
+        AddLogsInReport.infoMessage("Selected Delete option and automation has been deleted successfully");
+    }
 
     public void selectMode(String mode) {
         wait.until(ExpectedConditions.elementToBeClickable(AppiumBy.xpath("//XCUIElementTypeStaticText[@label='Modes']//following-sibling::XCUIElementTypeImage"))).click();
@@ -270,7 +277,7 @@ public class AutomationMethods {
         //IMPLEMENTATION IS PENDING
     }
 
-    public void remindMe(String action,String message){
+    public void remindMe(String action, String message, Integer priority){
         wait.until(ExpectedConditions.elementToBeClickable(AppiumBy.accessibilityId("Remind me"))).click();
         AddLogsInReport.infoMessage("Clicked on REMIND ME option");
         switch (action)
@@ -279,7 +286,7 @@ public class AutomationMethods {
                 sendNotification(message);
                 break;
             case "Send alert":
-                sendAlert(message);
+                sendAlert(message,priority);
                 break;
         }
     }
@@ -293,13 +300,15 @@ public class AutomationMethods {
         AddLogsInReport.infoMessage("Clicked on 'DONE' button");
     }
 
-    public void sendAlert(String message){
+    public void sendAlert(String message, int priority){
         wait.until(ExpectedConditions.elementToBeClickable(AppiumBy.accessibilityId("Send alert"))).click();
         AddLogsInReport.infoMessage("Clicked on SEND ALERT option");
         wait.until(ExpectedConditions.presenceOfElementLocated(AppiumBy.className("XCUIElementTypeTextField"))).sendKeys(message);
         AddLogsInReport.infoMessage("Alert message set is :"+message);
-        //HOW TO SELECT ALERT PRIORITY
-        locate.clickElementBasedOnImage("alertpriority");
+        if(driver.isKeyboardShown())
+            driver.findElement(AppiumBy.accessibilityId("Return")).click();
+        locate.clickElementBasedOnImage_identicalCase("alertpriority",priority-1);
+        AddLogsInReport.infoMessage("Clicked on "+priority+"th Alert priority");
         wait.until(ExpectedConditions.elementToBeClickable(AppiumBy.accessibilityId("Done"))).click();
         AddLogsInReport.infoMessage("Clicked on 'DONE' button");
     }

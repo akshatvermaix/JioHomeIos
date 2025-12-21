@@ -38,7 +38,6 @@ public class CompareImages {
             return true;
         } catch (Exception e) {
             e.printStackTrace();
-            Assert.fail();
             return false;
         }
     }

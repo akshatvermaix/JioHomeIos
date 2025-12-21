@@ -44,7 +44,7 @@ public class MyNetwork extends BaseClass {
     public void verifyRouterDetails() {
         network.navigateToMyNetwork("from header");
         network.getRouterDetails();
-        network.verifyRouterDetails("RARHGLKS0041863","54:3D:60:D7:71:DF","ARCNJIO_JIDU6101_R2.0.19.5");
+        network.verifyRouterDetails("RARHGLKS0039983","54:3D:60:D7:2F:C7","ARCNJIO_JIDU6101_R2.0.19.5");
         network.clickBackBtn();
         network.navigateToDashboard();
     }
@@ -226,7 +226,7 @@ public class MyNetwork extends BaseClass {
     public void initiateSpeedTestOnThisDevice() {
         network.navigateToMyNetwork("from header");
         network.navigateToSpeedTestDetailsPage();
-        network.chooseDeviceToRunSpeedTest(2);
+        network.chooseDeviceToRunSpeedTest(4);
         network.startSpeedTest("This Device");
         network.clickBackBtn();
         network.navigateToDashboard();

@@ -8,8 +8,52 @@
     <test name="Network">
         <classes >
             <class name="com.jio.home.Setup.BaseClass"/>
-            <class name="com.jio.home.TestCases.Devices"/>
+            <class name="com.jio.home.TestCases.Automation"/>
         </classes>
-    </test> <!-- Test -->
+    </test>
+    <!--
+   <test name="PC">
+       <classes >
+           <class name="com.jio.home.TestCases.ParentalControl"/>
+       </classes>
+   </test>
+
+     <test name="Automations">
+         <classes >
+             <class name="com.jio.home.TestCases.Automation"/>
+         </classes>
+     </test>
+
+
+     <test name="PC">
+         <classes >
+             <class name="com.jio.home.TestCases.ParentalControl"/>
+         </classes>
+     </test>
+
+     <test name="Onboarding">
+         <classes >
+             <class name="com.jio.home.TestCases.MyHome"/>
+         </classes>
+     </test>
+
+     <test name="Devices">
+         <classes >
+             <class name="com.jio.home.TestCases.Devices"/>
+         </classes>
+     </test>
+
+     <test name="Automations">
+         <classes >
+             <class name="com.jio.home.TestCases.Automation"/>
+         </classes>
+     </test>
+
+     <test name="BT">
+         <classes >
+             <class name="com.jio.home.TestCases.MyRemote"/>
+         </classes>
+     </test>
+     -->
 
 </suite>

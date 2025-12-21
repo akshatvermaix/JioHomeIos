@@ -1,6 +1,5 @@
 package com.jio.home.ModuleWiseWorkingMethods;
 
-import com.beust.ah.A;
 import com.jio.home.ExtentReports.AddLogsInReport;
 import com.jio.home.PageObjectClasses.DashboardPOC;
 import com.jio.home.PageObjectClasses.ParentalControlsPOC;
@@ -8,7 +7,6 @@ import com.jio.home.iOSSpecificMethods.AppiumUtils;
 import com.jio.home.iOSSpecificMethods.LocatingStrategies;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.ios.IOSDriver;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.FluentWait;
 import org.testng.Assert;
@@ -35,6 +33,7 @@ public class ParentalControlMethods {
         dashboard = new DashboardPOC(driver);
         pc_poc = new ParentalControlsPOC(driver);
         utils = new AppiumUtils(driver);
+        locate.preLoadImage("shimmer");
     }
 
     String[] dob = {"10", "August", "2020"};
@@ -43,8 +42,8 @@ public class ParentalControlMethods {
     String[] connectedDevices = {"MacBookPro", "MacBookAir", "realme-X7-Max"};
     String editedMemberName = "EditedName";
     String[] pauseInternetDuration = {"20", "30"};
-    String newScheduleName = "TestSchedule1";
-    String editedScheduleName = "TestSchedule1_renamed";
+    String newScheduleName = "Testschedule";
+    String editedScheduleName = "Testschedule1_Renamed";
     String[] startTimeDuration = {"9", "40", "AM"};
     String[] endTimeDuration = {"10", "50", "PM"};
     String[] weekdays = {"S", "M", "T", "W", "T", "F", "S"};
@@ -52,6 +51,7 @@ public class ParentalControlMethods {
 
     public void launch_parental_controls_from_dashboard() {
         locate.click_on_element_using_accessibility_Id(dashboard.getParentalControl());
+        locate.waitForInvisibilityOfShimmerOfPC();
         AddLogsInReport.infoMessage("Clicked on Parental Control section on dashboard");
     }
 
@@ -100,9 +100,10 @@ public class ParentalControlMethods {
     public String isMemberVisible(String name) {
         try {
             locate.wait_for_element_to_be_visible_using_accessibility_id(pc_poc.getParentalControlTitle());
-            AddLogsInReport.infoMessage(name+" is visible among the list of available member groups");
             //scroll until the member name is visible
-            return locate.get_text_of_element_using_predicate_String(pc_poc.getMemberName(name));
+            String s= locate.get_text_of_element_using_predicate_String(pc_poc.getMemberName(name));
+            AddLogsInReport.infoMessage(name+" is visible among the list of available member groups");
+            return  s;
         } catch (Exception e) {
             e.printStackTrace();
             AddLogsInReport.failMessage(name+" is not visible among the list of available member groups");
@@ -150,9 +151,11 @@ public class ParentalControlMethods {
                     locate.click_on_element_using_accessibility_Id(pc_poc.getSaveBtnPrimaryMedium());
                     AddLogsInReport.infoMessage("Clicked on SAVE button");
                 }
-            }catch (Exception ignored){
+            }catch (Exception e){
+                if(!(e instanceof org.openqa.selenium.NoSuchElementException)){
+                    e.printStackTrace();
                 AddLogsInReport.failMessage("Something unexpected happened");
-                AddLogsInReport.attachScreenshot();
+                AddLogsInReport.attachScreenshot();}
             }
 //            locate.wait_for_element_to_be_visible_using_accessibility_id(pc_poc.getAssign_label());
             locate.wait_for_element_to_become_invisible_using_accessibility_id(pc_poc.getToast_memberAddedSuccessfully());
@@ -168,7 +171,7 @@ public class ParentalControlMethods {
 //                locate.click_on_element_using_accessibility_Id(pc_poc.getSaveBtnSecMedium());
             } else{
                 locate.click_on_element_using_accessibility_Id(pc_poc.getSaveBtnSecLarge());
-            AddLogsInReport.infoMessage("Clicked on 'SKI{ AND SAVE button'");
+            AddLogsInReport.infoMessage("Clicked on 'SKIP AND SAVE button'");
             }
             Assert.assertEquals(isMemberVisible(memberName).toString(), memberName);
             AddLogsInReport.infoMessage("New member has been created successfully");
@@ -242,7 +245,7 @@ public class ParentalControlMethods {
     public void open_member_details(String name) {
         try {
             //scroll until the member name is visible
-            utils.swipeUp();
+            utils.swipeUpUntilElementFoundUsingPredicateString("label=='"+name+"'");
             locate.click_on_element_using_predicateString(pc_poc.getMemberName(name));
             AddLogsInReport.infoMessage("Clicked on the member:"+name);
             locate.wait_for_element_to_be_visible_using_accessibility_id(pc_poc.getMemberDetails_label());
@@ -250,7 +253,8 @@ public class ParentalControlMethods {
         } catch (Exception e) {
             e.printStackTrace();
             AddLogsInReport.failMessage("Something unexpected happened");
-            AddLogsInReport.attachScreenshot();        }
+            AddLogsInReport.attachScreenshot();
+        }
     }
 
     public String edit_member_name(boolean cancel) {
@@ -289,9 +293,11 @@ public class ParentalControlMethods {
                     locate.click_on_element_using_accessibility_Id(pc_poc.getSaveBtnPrimaryMedium());
                     AddLogsInReport.infoMessage("Clicked on \"SAVE\" button");
                 }
-            }catch (Exception ignored){
+            }catch (Exception e){
+                if(!(e instanceof NoSuchElementException)){
+                    e.printStackTrace();
                 AddLogsInReport.failMessage("Something unexpected happened");
-                AddLogsInReport.attachScreenshot();
+                AddLogsInReport.attachScreenshot();}
             }
             String editedName = locate.get_text_of_element_using_xpath(pc_poc.getMemberName());
             Assert.assertEquals(editedName, editedMemberName);
@@ -583,33 +589,42 @@ public class ParentalControlMethods {
     public void editSchedule() {
         locate.click_on_element_using_predicateString(pc_poc.getPredicateStringBasedOnLabel("Block Internet"));
         AddLogsInReport.infoMessage("Clicked on \"Block Internet\" option");
-        WebElement e1 = driver.findElement(AppiumBy.xpath("//XCUIElementTypeStaticText[@value='" + newScheduleName + "']//parent::XCUIElementTypeCell"));
-        e1.findElement(AppiumBy.xpath("//XCUIElementTypeButton")).click();
+        driver.findElement(AppiumBy.xpath("//XCUIElementTypeStaticText[@label='"+newScheduleName+"']//following-sibling::XCUIElementTypeButton")).click();
         AddLogsInReport.infoMessage("Clicked on 3 dots of selected schedule");
         locate.click_on_element_using_predicateString(pc_poc.getPredicateStringBasedOnLabel("Edit"));
         AddLogsInReport.infoMessage("Clicked on \"Edit\" option");
-        locate.clear_editText_using_predicateString(pc_poc.getPredicateStringBasedOnValue("Name"));
+        locate.clear_editText_using_accessibility_Id("InputText_0");
         AddLogsInReport.infoMessage("Cleared the existing text");
-        locate.sendkeys_to_element_using_predicateString(pc_poc.getPredicateStringBasedOnValue("Name"), editedScheduleName);
+        locate.sendkeys_to_element_using_accessibility_Id("InputText_0", editedScheduleName);
         AddLogsInReport.infoMessage("Name entered is :"+editedScheduleName);
         locate.click_on_element_using_predicateString(pc_poc.getPredicateStringBasedOnValue("Custom"));
         AddLogsInReport.infoMessage("Selected Duration is Custom");
-        locate.click_on_element_using_XPATH("//XCUIElementTypeStaticText[@value='End time']//preceding-sibling::XCUIElementTypeOther//preceding-sibling::XCUIElementTypeButton");
-        AddLogsInReport.infoMessage("Clicked on END TIME to set the timer");
+//
+//        locate.click_on_element_using_XPATH("//XCUIElementTypeStaticText[@value='End time']//preceding-sibling::XCUIElementTypeOther//preceding-sibling::XCUIElementTypeButton");
+//        AddLogsInReport.infoMessage("Clicked on END TIME to set the timer");
+//        locate.sendkeys_to_element_using_predicateString(pc_poc.getDayPicker(), endTimeDuration[0]);
+//        locate.sendkeys_to_element_using_predicateString(pc_poc.getMonthPicker(), endTimeDuration[1]);
+//        locate.sendkeys_to_element_using_predicateString(pc_poc.getYearPicker(), endTimeDuration[2]);
+//        AddLogsInReport.infoMessage("End Time applied is: "+endTimeDuration[0]+":"+endTimeDuration[1]+endTimeDuration[2]);
+//        locate.click_on_element_using_accessibility_Id(pc_poc.getSaveBtnPrimaryMedium());
+//        AddLogsInReport.infoMessage("Clicked on \"Set time\" button");
+
+        locate.click_on_element_using_XPATH("//XCUIElementTypeStaticText[@value='Start time']//preceding-sibling::XCUIElementTypeOther//preceding-sibling::XCUIElementTypeButton");
+        AddLogsInReport.infoMessage("Clicked on START TIME to set the timer");
+        locate.sendkeys_to_element_using_predicateString(pc_poc.getDayPicker(), startTimeDuration[0]);
+        locate.sendkeys_to_element_using_predicateString(pc_poc.getMonthPicker(), startTimeDuration[1]);
+        locate.sendkeys_to_element_using_predicateString(pc_poc.getYearPicker(), startTimeDuration[2]);
+        AddLogsInReport.infoMessage("Start Time applied is: "+startTimeDuration[0]+":"+startTimeDuration[1]+startTimeDuration[2]);
+        locate.click_on_element_using_accessibility_Id(pc_poc.getSaveBtnPrimaryMedium());
+        AddLogsInReport.infoMessage("Clicked on \"Set time\" button");
+
         locate.sendkeys_to_element_using_predicateString(pc_poc.getDayPicker(), endTimeDuration[0]);
         locate.sendkeys_to_element_using_predicateString(pc_poc.getMonthPicker(), endTimeDuration[1]);
         locate.sendkeys_to_element_using_predicateString(pc_poc.getYearPicker(), endTimeDuration[2]);
         AddLogsInReport.infoMessage("End Time applied is: "+endTimeDuration[0]+":"+endTimeDuration[1]+endTimeDuration[2]);
         locate.click_on_element_using_accessibility_Id(pc_poc.getSaveBtnPrimaryMedium());
         AddLogsInReport.infoMessage("Clicked on \"Set time\" button");
-        locate.click_on_element_using_XPATH("//XCUIElementTypeStaticText[@value='Start time']//preceding-sibling::XCUIElementTypeOther//preceding-sibling::XCUIElementTypeButton");
-        AddLogsInReport.infoMessage("Clicked on END TIME to set the timer");
-        locate.sendkeys_to_element_using_predicateString(pc_poc.getDayPicker(), startTimeDuration[0]);
-        locate.sendkeys_to_element_using_predicateString(pc_poc.getMonthPicker(), startTimeDuration[1]);
-        locate.sendkeys_to_element_using_predicateString(pc_poc.getYearPicker(), startTimeDuration[2]);
-        AddLogsInReport.infoMessage("Start Time applied is: "+endTimeDuration[0]+":"+endTimeDuration[1]+endTimeDuration[2]);
-        locate.click_on_element_using_accessibility_Id(pc_poc.getSaveBtnPrimaryMedium());
-        AddLogsInReport.infoMessage("Clicked on \"Set time\" button");
+
         locate.click_on_element_using_predicateString(pc_poc.getPredicateStringBasedOnLabel(weekdays[3]));
         locate.click_on_element_using_predicateString(pc_poc.getPredicateStringBasedOnLabel(weekdays[4]));
         locate.click_on_element_using_predicateString(pc_poc.getPredicateStringBasedOnLabel(weekdays[5]));
@@ -624,8 +639,7 @@ public class ParentalControlMethods {
     public void deleteSchedule() {
         locate.click_on_element_using_predicateString(pc_poc.getPredicateStringBasedOnLabel("Block Internet"));
         AddLogsInReport.infoMessage("Clicked on \"Block Internet\" option");
-        WebElement e1 = driver.findElement(AppiumBy.xpath("//XCUIElementTypeStaticText[@value='" + editedScheduleName + "']//parent::XCUIElementTypeCell"));
-        e1.findElement(AppiumBy.xpath("//XCUIElementTypeButton")).click();
+        driver.findElement(AppiumBy.xpath("//XCUIElementTypeStaticText[@label='"+editedScheduleName+"']//following-sibling::XCUIElementTypeButton")).click();
         AddLogsInReport.infoMessage("Clicked on 3 dots of selected schedule");
         locate.click_on_element_using_predicateString(pc_poc.getPredicateStringBasedOnLabel("Delete"));
         AddLogsInReport.infoMessage("Clicked on \"Delete\" option");

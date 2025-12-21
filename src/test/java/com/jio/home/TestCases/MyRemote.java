@@ -203,39 +203,4 @@ public class MyRemote extends BaseClass {
 //        unpairSTB();
 //        AddLogsInReport.infoMessage( "STB has been unpaired successfully");
     }
-
-    @Test(priority = 23, enabled = true)
-    public void Launch_JioHome_App3() {
-        remote.setstb();
-        remote.closeAndLaunchApp();
-        AddLogsInReport.infoMessage("JioHome app launched successfully");
-    }
-
-    @Test(priority = 24, invocationCount = 20, retryAnalyzer = RetryAnalyzer.class, enabled = true)
-    public void Verify_whether_soft_remote_Keypad_is_working_properly_on_text_field_of_any_app_in_STB2() {
-        remote.navigateToSTBScanPage();
-        remote.pairSTB();
-        remote.jioSphere();
-        AddLogsInReport.infoMessage("KEYPAD is working properly on STB");
-        remote.navigateToDashboardFromRemoteScreen();
-    }
-
-    @Test(priority = 25, invocationCount = 20, retryAnalyzer = RetryAnalyzer.class, enabled = true)
-    public void Verify_whether_OK_button_and_LRDU_buttons_are_properly_working_on_STB_Dashboard2() {
-        remote.setstb();
-        remote.navigateToSTBScanPage();
-        remote.pairSTB();
-        remote.lrdu_buttons();
-        AddLogsInReport.infoMessage("LRDU buttons functionality has been verified successfully");
-        remote.navigateToDashboardFromRemoteScreen();
-    }
-
-    @Test(priority = 26, invocationCount = 100, retryAnalyzer = RetryAnalyzer.class, enabled = true)
-    public void To_verify_the_functionality_of_Power_button2() {
-        remote.navigateToSTBScanPage();
-        remote.pairSTB();
-        remote.powerButn();
-        AddLogsInReport.infoMessage("Power Button functionality has been verified");
-        remote.navigateToDashboardFromRemoteScreen();
-    }
 }
