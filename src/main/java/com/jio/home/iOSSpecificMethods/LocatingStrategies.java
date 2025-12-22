@@ -13,6 +13,7 @@ import java.time.Duration;
 import java.util.Base64;
 import java.util.List;
 import java.util.Map;
+import java.util.NoSuchElementException;
 
 public class LocatingStrategies {
 
@@ -172,9 +173,9 @@ public class LocatingStrategies {
             fileContent = Files.readAllBytes(Paths.get(System.getProperty("user.dir") + "/src/main/java/com/jio/home/Images/" + imageName + ".png"));
             String base64Image = Base64.getEncoder().encodeToString(fileContent);
             return driver.findElement(AppiumBy.image(base64Image)).isDisplayed();
-        } catch (Exception e) {
-            e.printStackTrace();
         }
+        catch (NoSuchElementException ignored) {}
+        catch (Exception e){e.printStackTrace();}
         return false;
     }
 

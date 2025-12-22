@@ -34,13 +34,15 @@ public class Devices extends BaseClass {
 
     @Test(priority = 2,enabled = true,description = "Verify whether Simple Alert device could be operated smoothly")
     public void simpleAlert(){
+        devicesPart.navigateToDevices();
         devicesPart.openDeviceDetails("Simple alert");
-        devicesPart.verifySimpleAlertFunctionalities("Simple alert");
+        devicesPart.verifySimpleAlertFunctionalities("Emergency");
         devicesPart.clickBackFromDevicesPage("Simple alert");
     }
 
     @Test(priority = 3,enabled = true,description = "Verify whether Motion Sensor could be operated smoothly")
     public void motionSensor(){
+        devicesPart.navigateToDevices();
         devicesPart.openDeviceDetails("Motion sensor");
         devicesPart.verifyMotionSensorFunctionalities();
         devicesPart.clickBackFromDevicesPage("Motion sensor");
@@ -48,13 +50,15 @@ public class Devices extends BaseClass {
 
     @Test(priority = 4,enabled = true,description = "Verify whether Temperature and Humidity Sensor could be operated smoothly")
     public void tempSensor(){
-        devicesPart.openDeviceDetails("Temperature and humidity");
+        devicesPart.navigateToDevices();
+        devicesPart.openDeviceDetails("Temperature");
         devicesPart.verifyMotionSensorFunctionalities();
         devicesPart.clickBackFromDevicesPage("Temperature and humidity");
     }
 
     @Test(priority = 5,enabled = true,description = "Verify whether Water leak Sensor could be operated smoothly")
     public void waterSensor(){
+        devicesPart.navigateToDevices();
         devicesPart.openDeviceDetails("Water leak sensor_140");
         devicesPart.verifyWaterSensorFunctionalities();
         devicesPart.clickBackFromDevicesPage("Water leak sensor_140");

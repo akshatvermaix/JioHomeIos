@@ -32,10 +32,11 @@ public class ConfigureExtentReport {
             extent.setAnalysisStrategy(AnalysisStrategy.TEST);
             extent.setSystemInfo("Platform", "iOS");
             extent.setSystemInfo("JioHome", prop.getProperty("JioHome_iOS_app_version"));
-            extent.setSystemInfo("STB Model", prop.getProperty("STB_Model"));
-            extent.setSystemInfo("Firmware", prop.getProperty("STB_Firmware"));
-            extent.setSystemInfo("BTServer version", prop.getProperty("STB_JHRServer_version"));
+//            extent.setSystemInfo("STB Model", prop.getProperty("STB_Model"));
+//            extent.setSystemInfo("Firmware", prop.getProperty("STB_Firmware"));
+//            extent.setSystemInfo("BTServer version", prop.getProperty("STB_JHRServer_version"));
             extent.setSystemInfo("Mobile", prop.getProperty("iOS_Device_Model"));
+            extent.setSystemInfo("iOS version", prop.getProperty("iOS_Device_platformVersion"));
             extent.setSystemInfo("Log Files", "<a href='"+ prop.getProperty("Logs_link")+"' target='_blank'>View Logs</a>");
         }
         catch (Exception e) {e.printStackTrace();}

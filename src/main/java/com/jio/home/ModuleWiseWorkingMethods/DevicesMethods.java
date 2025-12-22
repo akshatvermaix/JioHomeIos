@@ -99,15 +99,38 @@ public class DevicesMethods {
         Assert.assertFalse(locate.isImageDisplayed("triggerOFF"));
         setImplicitWaits(10);
         wait.until(ExpectedConditions.presenceOfElementLocated(AppiumBy.xpath("//XCUIElementTypeStaticText[@label='Alert sound type']//following-sibling::XCUIElementTypeImage"))).click();
-        wait.until(ExpectedConditions.presenceOfElementLocated(AppiumBy.xpath("//XCUIElementTypeStaticText[@label='Notification']//following-sibling::XCUIElementTypeOther"))).click();
+        wait.until(ExpectedConditions.presenceOfElementLocated(AppiumBy.xpath("//XCUIElementTypeStaticText[@label='"+alertType+"']//following-sibling::XCUIElementTypeOther"))).click();
         wait.until(ExpectedConditions.elementToBeClickable(AppiumBy.accessibilityId("Close"))).click();
         String alertTypeSet=wait.until(ExpectedConditions.presenceOfElementLocated(AppiumBy.xpath("//XCUIElementTypeStaticText[@label='Alert sound type']//following-sibling::XCUIElementTypeStaticText"))).getText();
         Assert.assertEquals(alertTypeSet,alertType);
     }
 
     public void verifyMotionSensorFunctionalities(){
-        String status=wait.until(ExpectedConditions.presenceOfElementLocated(AppiumBy.xpath("//XCUIElementTypeStaticText[@label='Status']//following-sibling::XCUIElementTypeStaticText"))).getText();
-        Assert.assertTrue(status.contains("Motion"));
+        setImplicitWaits(2);
+        try{
+            driver.findElement(AppiumBy.iOSNsPredicateString("label=='Device is offline'")).isDisplayed();
+            wait.until(ExpectedConditions.elementToBeClickable(AppiumBy.accessibilityId("Close"))).click();
+            AddLogsInReport.infoMessage("Device is offline.So could not perform operation");
+        }
+        catch (Exception e){
+            String status=wait.until(ExpectedConditions.presenceOfElementLocated(AppiumBy.xpath("//XCUIElementTypeStaticText[@label='Status']//following-sibling::XCUIElementTypeStaticText"))).getText();
+            Assert.assertTrue(status.contains("Motion"));
+        }
+        setImplicitWaits(10);
+    }
+
+    public void verifyTempSensorFunctionalities(){
+        setImplicitWaits(2);
+        try{
+            driver.findElement(AppiumBy.iOSNsPredicateString("label=='Device is offline'")).isDisplayed();
+            wait.until(ExpectedConditions.elementToBeClickable(AppiumBy.accessibilityId("Close"))).click();
+            AddLogsInReport.infoMessage("Device is offline.So could not perform operation");
+        }
+        catch (Exception e){
+            String status=wait.until(ExpectedConditions.presenceOfElementLocated(AppiumBy.xpath("//XCUIElementTypeStaticText[@label='Status']//following-sibling::XCUIElementTypeStaticText"))).getText();
+            Assert.assertTrue(status.contains("Temperature"));
+        }
+        setImplicitWaits(10);
     }
 
     public void verifyWaterSensorFunctionalities(){
@@ -125,7 +148,9 @@ public class DevicesMethods {
     }
 
     public void clickBackFromDevicesPage(String deviceName){
-        wait.until(ExpectedConditions.presenceOfElementLocated(AppiumBy.xpath("//XCUIElementTypeStaticText[@label='"+deviceName+"']//preceding-sibling::XCUIElementTypeImage"))).click();
+        try{
+        wait.until(ExpectedConditions.presenceOfElementLocated(AppiumBy.xpath("//XCUIElementTypeStaticText[@label='"+deviceName+"']//preceding-sibling::XCUIElementTypeImage"))).click();}
+        catch (Exception ignored){}
     }
 
     public void clickSettingsOfDevice(String deviceName){

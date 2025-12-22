@@ -80,8 +80,7 @@ public class AutomationMethods {
         clickOnAddButtonOfAddTriggers();
         setSunriseOrSunset(sunType);
         clickOnAddButtonOfAddTriggers();
-        String curDevice = setActionsOfAnotherDevice(deviceName);
-//        deviceTriggers(curDevice);
+        setActionsOfAnotherDevice(deviceName);
         clickOnAddButtonOfAddTriggers();
         setSensorDetectsAnActivity(sensor, status);
         clickOnAddButtonOfAddTriggers();
@@ -235,13 +234,12 @@ public class AutomationMethods {
         AddLogsInReport.infoMessage("Clicked on 'DONE' button");
     }
 
-    public String setActionsOfAnotherDevice(String deviceName) {
+    public void setActionsOfAnotherDevice(String deviceName) {
         wait.until(ExpectedConditions.elementToBeClickable(AppiumBy.xpath("//XCUIElementTypeStaticText[@label='Actions of another device']//following-sibling::XCUIElementTypeImage"))).click();
         AddLogsInReport.infoMessage("Clicked on ACTIONS OF ANOTHER DEVICE option");
         wait.until(ExpectedConditions.elementToBeClickable(AppiumBy.accessibilityId(deviceName))).click();
         AddLogsInReport.infoMessage("Clicked on "+deviceName);
         deviceTriggers(deviceName);
-        return deviceName;
     }
 
     public void setSensorDetectsAnActivity(String sensor, String status) {

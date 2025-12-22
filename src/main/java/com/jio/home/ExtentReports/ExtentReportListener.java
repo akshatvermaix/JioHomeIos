@@ -41,6 +41,7 @@ public class ExtentReportListener extends ConfigureExtentReport implements ITest
             iteration_no=1;
             iteration_numbers_map.put(curr_test_name, iteration_no);
             extentTests_Map.put((curr_test_name),testCasesNode);
+            testCasesNode.assignCategory(simplifiedClassName);
         }
         node=extentTests_Map.get(curr_test_name).createNode("Iteration-"+iteration_numbers_map.get(curr_test_name));
         iteration_numbers_map.put(curr_test_name, iteration_numbers_map.get(curr_test_name)+1);

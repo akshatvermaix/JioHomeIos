@@ -98,7 +98,7 @@ public class MyNetwork extends BaseClass {
         network.navigateToWiFiDetailsPage();
         network.editSSIDto="NEW SSID-"+new Random().nextInt(10);
         network.changeSSID(false);
-        network.editSSIDto="AirFiber-JP-Restricted";
+        network.editSSIDto="AirFiber-GhostRider";
         network.changeSSID(false);
         network.clickBackBtn();
         network.navigateToDashboard();
@@ -131,8 +131,8 @@ public class MyNetwork extends BaseClass {
         network.newPwd="adcd@12345";
         network.confirmPwd="adcd@12345";
         network.changePassword(false);
-        network.newPwd="Jio@12345";
-        network.confirmPwd="Jio@12345";
+        network.newPwd="qwertyuiop";
+        network.confirmPwd="qwertyuiop";
         network.changePassword(false);
         network.clickBackBtn();
         network.navigateToDashboard();
