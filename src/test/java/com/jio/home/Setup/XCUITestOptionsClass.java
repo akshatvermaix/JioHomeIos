@@ -1,8 +1,6 @@
 package com.jio.home.Setup;
-
-import com.aventstack.extentreports.App;
 import io.appium.java_client.AppiumDriver;
-import io.appium.java_client.android.AndroidDriver;
+
 import io.appium.java_client.android.options.UiAutomator2Options;
 import io.appium.java_client.ios.IOSDriver;
 import io.appium.java_client.ios.options.XCUITestOptions;
@@ -57,15 +55,17 @@ public class XCUITestOptionsClass {
             options2.setAdbExecTimeout(Duration.ofMillis(120000));
             options2.setUiautomator2ServerLaunchTimeout(Duration.ofMillis(120000));
             options2.setUiautomator2ServerInstallTimeout(Duration.ofMillis(120000));
-            options2.skipServerInstallation();
+           // options2.skipServerInstallation();
             AppiumDriver driver_additional_device = new AppiumDriver(new URI("http://127.0.0.1:" +server_port).toURL(), options2);
             driver_additional_device.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
             System.out.println("DEVICE : " + device_model + " CONFIGURED SUCCESSFULLY");
             return driver_additional_device;
         }
         catch (Exception e)
-        {e.printStackTrace();}
+        { System.err.println("ERROR: Failed to configure iOS Mobile Driver");
+        e.printStackTrace();  
         return null;
     }
 
+}
 }
